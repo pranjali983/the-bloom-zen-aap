@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Zen</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --petal: #ff9a9e;
+            --glow: rgba(255, 154, 158, 0.5);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .flower-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Breathing Flower */
+        .flower {
+            width: 100px;
+            height: 100px;
+            background: var(--petal);
+            border-radius: 50%;
+            position: absolute;
+            filter: blur(10px);
+            animation: breathe 8s ease-in-out infinite;
+            box-shadow: 0 0 50px var(--glow);
+        }
+
+        /* Petal layers */
+        .petal {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: var(--petal);
+            border-radius: 80% 0 80% 0;
+            opacity: 0.6;
+            transform-origin: bottom right;
+            animation: petal-move 8s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(2.5); opacity: 0.8; }
+        }
+
+        @keyframes petal-move {
+            0%, 100% { transform: rotate(var(--r)) scale(1); }
+            50% { transform: rotate(var(--r)) scale(1.5) translate(-20px, -20px); }
+        }
+
+        .ui {
+            margin-top: 100px;
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        h1 { font-weight: 200; letter-spacing: 5px; margin: 0; }
+        p { opacity: 0.6; font-style: italic; }
+
+        button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover { background: white; color: var(--bg); }
+    </style>
+</head>
+<body>
+
+    <div class="flower-container" id="flowerBox">
+        <div class="flower"></div>
+        </div>
+
+    <div class="ui">
+        <h1 id="action">BREATHE IN</h1>
+        <p>Focus on the light</p>
+        <button onclick="changeTheme()">CHANGE COLOR</button>
+    </div>
+
+    <script>
+        // Generate petals
+        const container = document.getElementById('flowerBox');
+        for(let i = 0; i < 8; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.setProperty('--r', `${i * 45}deg`);
+            container.appendChild(petal);
+        }
+
+        // Logic to switch text
+        setInterval(() => {
+            const h1 = document.getElementById('action');
+            h1.innerText = h1.innerText === "BREATHE IN" ? "BREATHE OUT" : "BREATHE IN";
+        }, 4000);
+
+        // Logic to change theme
+        const colors = ['#ff9a9e', '#a18cd1', '#84fab0', '#ffecd2'];
+        let colorIdx = 0;
+        function changeTheme() {
+            colorIdx = (colorIdx + 1) % colors.length;
+            document.documentElement.style.setProperty('--petal', colors[colorIdx]);
+            document.documentElement.style.setProperty('--glow', colors[colorIdx] + '80');
+        }
+    </script>
+</body>
+</html>
